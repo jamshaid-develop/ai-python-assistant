@@ -13,10 +13,10 @@
 
 | Feature | Description | Model Used |
 |---------|-------------|------------|
-| 🔧 **Fix Error** | Diagnose bugs + get corrected code | LLaMA 3.1 70B |
-| ✨ **Improve Code** | Optimize, refactor, apply best practices | Gemma 2 9B |
-| ⚡ **Generate Code** | Describe → clarify → get complete code | Mixtral 8x7B |
-| 📖 **Explain Code** | Step-by-step plain-English breakdown | Gemma 2 9B |
+| 🔧 **Fix Error** | Diagnose bugs + get corrected code | llama-3.3-70b-versatile |
+| ✨ **Improve Code** | Optimize, refactor, apply best practices | openai/gpt-oss-20b |
+| ⚡ **Generate Code** | Describe → clarify → get complete code | llama-3.1-8b-instant |
+| 📖 **Explain Code** | Step-by-step plain-English breakdown | openai/gpt-oss-20b |
 
 ---
 
@@ -78,9 +78,9 @@ modules/[feature].py (validates input, calls API)
 
 | Model | Task | Why |
 |-------|------|-----|
-| `llama-3.1-70b-versatile` | Error Fixing | Largest model — best at complex logic debugging |
-| `mixtral-8x7b-32768` | Code Generation | 32K context — handles long generation tasks |
-| `gemma2-9b-it` | Explain + Improve | Fast, instruction-tuned — ideal for clear explanations |
+| `llama-3.3-70b-versatile` | Error Fixing | Largest model — best at complex logic debugging |
+| `llama-3.1-8b-instant` | Code Generation | 32K context — handles long generation tasks |
+| `openai/gpt-oss-20b` | Explain + Improve | Fast, instruction-tuned — ideal for clear explanations |
 
 ---
 
@@ -90,11 +90,11 @@ modules/[feature].py (validates input, calls API)
 
 ```bash
 # Option A: Clone from GitHub
-git clone https://github.com/jamshaid-develop/Python_code_assistant.git
-cd Python_code_assistant
+git clone  https://github.com/jamshaid-develop/ai-python-assistant.git
+cd ai_python_assistant
 
 # Option B: Create project folder in PyCharm
-# File → New Project → name it ai_python_assistant
+# File → New Project → name it Python_code_assistant
 ```
 
 ### Step 2: Create a virtual environment
@@ -132,7 +132,7 @@ GROQ_API_KEY = "gsk_xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 ### Step 5: Run the app
 
 ```bash
-streamlit run main.py
+streamlit run app.py
 ```
 
 The app opens automatically at `http://localhost:8501`
@@ -154,7 +154,7 @@ git add .
 git commit -m "Initial commit: AI Python Assistant"
 
 # Add your GitHub remote
-git remote add origin https://github.com/jamshaid-develop/Python_code_assistant.git
+git remote add origin  https://github.com/jamshaid-develop/ai-python-assistant.git
 
 # Push
 git branch -M main
@@ -169,7 +169,7 @@ git push -u origin main
 2. Click **"New app"**
 3. Connect your GitHub account
 4. Select your repository and set:
-   - **Main file path:** `main.py`
+   - **Main file path:** `app.py`
    - **Branch:** `main`
 5. Click **"Advanced settings"**
 6. Under **Secrets**, add:
@@ -178,7 +178,7 @@ git push -u origin main
    ```
 7. Click **"Deploy!"**
 
-Your app will be live at `https://your-app-name.streamlit.app` 🎉
+Your app will be live at `https://ai-python-assistant-ihspm34axrboflhdcmbeqc.streamlit.app/` 🎉
 
 ---
 
@@ -196,7 +196,7 @@ Your app will be live at `https://your-app-name.streamlit.app` 🎉
 
 1. Create `modules/your_feature.py` — add your logic function + sample inputs
 2. Add prompts to `modules/prompt_engineering.py`
-3. Add a new page case in `main.py`'s radio nav options
+3. Add a new page case in `app.py`'s radio nav options
 4. Add a history entry with `add_to_history()`
 
 ### Changing a model

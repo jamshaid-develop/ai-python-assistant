@@ -252,7 +252,7 @@ with st.sidebar:
 
     page = st.radio(
         label="Navigation",
-        options=["🔧 Fix Error", "✨ Improve Code", "⚡ Generate Code", "📖 Explain Code", "👤 About"],
+        options=["🏠 Home", "🔧 Fix Error", "✨ Improve Code", "⚡ Generate Code", "📖 Explain Code", "👤 About"],
         label_visibility="collapsed"
     )
 
@@ -288,12 +288,177 @@ with st.sidebar:
 # ──────────────────────────────────────────────
 # STEP 7: Page routing — render the selected page
 # ──────────────────────────────────────────────
+# ═══════════════════════════════════
+# PAGE 0: Home / Welcome
+# ═══════════════════════════════════
 
+if page == "🏠 Home":
+
+    # Welcome hero section
+    st.markdown("""
+    <div style="
+        background: linear-gradient(135deg, #0d1f2d 0%, #0a1628 50%, #0d0d0d 100%);
+        border: 1px solid #1e3a5f;
+        border-radius: 20px;
+        padding: 60px 40px;
+        text-align: center;
+        margin-bottom: 32px;
+    ">
+        <div style="font-size: 4rem; margin-bottom: 20px;">🐍</div>
+        <h1 style="
+            font-family: 'Space Mono', monospace;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #7dc4ff;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        ">Welcome to AI Python Assistant</h1>
+        <p style="
+            color: #888;
+            font-size: 1.05rem;
+            margin-bottom: 32px;
+            line-height: 1.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        ">
+            Your intelligent coding companion — powered by <strong style="color:#7dc4ff;">Groq API</strong>.<br>
+            Fix errors, improve code, generate scripts, and understand Python — all in one place.
+        </p>
+        <div style="
+            display: inline-block;
+            background: linear-gradient(135deg, #1a3a5c, #0d2240);
+            border: 1px solid #2a5a8a;
+            border-radius: 50px;
+            padding: 12px 32px;
+            color: #7dc4ff;
+            font-size: 0.95rem;
+            font-weight: 600;
+        ">👈 Select a feature from the sidebar to get started!</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # Feature cards
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("""
+        <div style="
+            background: #111;
+            border: 1px solid #222;
+            border-top: 3px solid #e74c3c;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+            height: 160px;
+        ">
+            <div style="font-size: 1.8rem; margin-bottom: 10px;">🔧</div>
+            <div style="color: #e74c3c; font-weight: 700; font-size: 1rem; margin-bottom: 8px;">Fix Error</div>
+            <div style="color: #888; font-size: 0.85rem; line-height: 1.6;">
+                Paste buggy code + error message. Get a full diagnosis and corrected code instantly.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.markdown("""
+        <div style="
+            background: #111;
+            border: 1px solid #222;
+            border-top: 3px solid #3498db;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+            height: 160px;
+        ">
+            <div style="font-size: 1.8rem; margin-bottom: 10px;">⚡</div>
+            <div style="color: #3498db; font-weight: 700; font-size: 1rem; margin-bottom: 8px;">Generate Code</div>
+            <div style="color: #888; font-size: 0.85rem; line-height: 1.6;">
+                Describe what you want to build. Get complete, commented, production-ready Python code.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col2:
+        st.markdown("""
+        <div style="
+            background: #111;
+            border: 1px solid #222;
+            border-top: 3px solid #f39c12;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+            height: 160px;
+        ">
+            <div style="font-size: 1.8rem; margin-bottom: 10px;">✨</div>
+            <div style="color: #f39c12; font-weight: 700; font-size: 1rem; margin-bottom: 8px;">Improve Code</div>
+            <div style="color: #888; font-size: 0.85rem; line-height: 1.6;">
+                Paste working code and get an optimized, cleaner version with best practices applied.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.markdown("""
+        <div style="
+            background: #111;
+            border: 1px solid #222;
+            border-top: 3px solid #27ae60;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+            height: 160px;
+        ">
+            <div style="font-size: 1.8rem; margin-bottom: 10px;">📖</div>
+            <div style="color: #27ae60; font-weight: 700; font-size: 1rem; margin-bottom: 8px;">Explain Code</div>
+            <div style="color: #888; font-size: 0.85rem; line-height: 1.6;">
+                Paste any Python code and get a step-by-step plain English explanation.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    # How it works section
+    st.markdown("""
+    <div style="
+        background: #111;
+        border: 1px solid #222;
+        border-radius: 12px;
+        padding: 28px 32px;
+        margin: 8px 0 16px 0;
+    ">
+        <div style="color: #555; font-size: 0.75rem; text-transform: uppercase;
+                    letter-spacing: 0.1em; margin-bottom: 20px;">How It Works</div>
+        <div style="display: flex; justify-content: space-around; text-align: center; gap: 16px;">
+            <div>
+                <div style="font-size: 1.5rem; margin-bottom: 8px;">1️⃣</div>
+                <div style="color: #7dc4ff; font-weight: 600; font-size: 0.88rem;">Choose Feature</div>
+                <div style="color: #666; font-size: 0.78rem; margin-top: 4px;">Pick from sidebar</div>
+            </div>
+            <div style="color: #333; font-size: 1.5rem; padding-top: 8px;">→</div>
+            <div>
+                <div style="font-size: 1.5rem; margin-bottom: 8px;">2️⃣</div>
+                <div style="color: #7dc4ff; font-weight: 600; font-size: 0.88rem;">Paste Your Code</div>
+                <div style="color: #666; font-size: 0.78rem; margin-top: 4px;">Or enter a prompt</div>
+            </div>
+            <div style="color: #333; font-size: 1.5rem; padding-top: 8px;">→</div>
+            <div>
+                <div style="font-size: 1.5rem; margin-bottom: 8px;">3️⃣</div>
+                <div style="color: #7dc4ff; font-weight: 600; font-size: 0.88rem;">Get AI Response</div>
+                <div style="color: #666; font-size: 0.78rem; margin-top: 4px;">Instant results</div>
+            </div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # Developer credit
+    st.markdown("""
+    <div style="text-align: center; margin-top: 16px; color: #444; font-size: 0.82rem;">
+        Developed with ❤️ by <span style="color: #7dc4ff; font-weight: 600;">Jamshaid Nawaz</span>
+        · AI Python Assistant v1.0
+    </div>
+    """, unsafe_allow_html=True)
 # ═══════════════════════════════════
 # PAGE 1: Fix Error
 # ═══════════════════════════════════
-
-if page == "🔧 Fix Error":
+elif page == "🔧 Fix Error":
 
     render_section_header(
         "🔧", "Fix Python Error",
